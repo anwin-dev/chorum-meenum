@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    background-color: #142a12;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: #ffd54f;
+    color: #1b5e20;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #142a12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#2e7d32, #ffd54f);
+    border-radius: 8px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ffd54f;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-body text-xs tracking-widest2 uppercase text-kerala-yellow/85;
+  }
+
+  .heading-xl {
+    @apply font-malayalam font-semibold text-[clamp(2.5rem,7vw,6rem)] leading-[1.05] text-cream;
+  }
+
+  .heading-lg {
+    @apply font-malayalam font-semibold text-[clamp(2rem,4.6vw,3.4rem)] leading-[1.1] text-cream;
+  }
+
+  .body-copy {
+    @apply font-body text-base md:text-lg leading-relaxed text-cream/85 font-light;
+  }
+
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Swiper (reviews) — override the default blue accents */
+.reviews-swiper .swiper-pagination-bullet {
+  background: #fff8e1;
+  opacity: 0.35;
+}
+.reviews-swiper .swiper-pagination-bullet-active {
+  background: #ffd54f;
+  opacity: 1;
+}
+.reviews-swiper .swiper-button-next,
+.reviews-swiper .swiper-button-prev {
+  color: #ffd54f;
+}
+.reviews-swiper .swiper-button-next::after,
+.reviews-swiper .swiper-button-prev::after {
+  font-size: 1.1rem;
+}
